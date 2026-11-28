@@ -379,3 +379,165 @@ bool Game::anyLiveHands() const {
 }
 
 void Game::removeBrokePlayers() {
+    list<unique_ptr<Player>>::iterator it = seats_.begin();
+    while (it != seats_.end()) {
+        if ((*it)->chips() < cfg_.minBet) {
+            cout << "\n  " << (*it)->name() << " cannot cover the $" << cfg_.minBet
+                 << " minimum and leaves the table.\n";
+            logEvent("Round " + to_string(round_) + ": " + (*it)->name() + " went broke");
+            departed_.splice(departed_.end(), seats_, it++);   // O(1) move, no copy
+        } else {
+            ++it;
+        }
+    }
+}
+
+bool Game::anyHumansLeft() const {
+    return any_of(seats_.begin(), seats_.end(),
+                  [](const unique_ptr<Player>& p) { return p->isHuman(); });
+}
+
+void Game::logEvent(const string& text) { events_.push_front(text); }
+
+bool Game::betweenRounds() {
+    static const set<char> keys = {'C', 'S', 'H', 'P', 'K', 'F', 'Q'};
+    while (true) {
+        cout << '\n' << THIN
+             << "\n  [C]ontinue  [S]tandings  [H]istory  [P]layer stats\n"
+             << "  [K] Shoe info  [F]ind a card  [Q]uit game\n";
+        switch (Input::getChoice("  Choice: ", keys)) {
+            case 'C': return true;
+            case 'S': showStandings(); break;
+            case 'H': showHistory(3); break;
+            case 'P': lookupPlayer(); break;
+            case 'K': showShoeInfo(); break;
+            case 'F': findCard(); break;
+            case 'Q': return false;
+        }
+    }
+}
+
+// =================================================================== Displays
+void Game::showTable(bool hideHole) const {
+    cout << "\n  Dealer: " << dealer_.hand().toString(hideHole) << '\n';
+    for (const unique_ptr<Player>& p : seats_)
+        cout << "  " << left << setw(10) << p->name() << right << ": "
+             << p->hands().front().toString() << "   bet $" << p->hands().front().bet() << '\n';
+}
+
+void Game::showStandings() const {
+    // multimap sorted by chips, largest first; ties keep insertion order.
+    multimap<int, string, greater<int>> board;
+    for (const unique_ptr<Player>& p : seats_)
+        board.insert(make_pair(p->chips(), p->name() + " (" + p->kind() + ")"));
+    cout << "\n  CURRENT STANDINGS after round " << round_ << '\n';
+    int place = 1;
+    for (multimap<int, string, greater<int>>::const_iterator it = board.cbegin();
+         it != board.cend(); ++it)
+        cout << "  " << place++ << ". " << left << setw(22) << it->second << right
+             << " $" << it->first << '\n';
+}
+
+void Game::showHistory(int howMany) const {
+    if (history_.empty()) { cout << "  No rounds played yet.\n"; return; }
+    stack<RoundRecord> copy(history_);       // pop a copy: newest round first
+    for (int i = 0; i < howMany && !copy.empty(); ++i) {
+        const RoundRecord& r = copy.top();
+        cout << "\n  Round " << r.number << "  dealer " << r.dealerHand << '\n';
+        for (list<string>::const_iterator it = r.lines.begin(); it != r.lines.end(); ++it)
+            cout << "    " << *it << '\n';
+        copy.pop();
+    }
+}
+
+void Game::showPlayerStats(const Player& p) const {
+    cout << "\n  " << p.name() << " (" << p.kind() << ")  chips $" << p.chips()
+         << "  peak $" << p.peakChips() << "  hands " << p.handsPlayed()
+         << "  win rate " << fixed << setprecision(1) << p.winRate() << "%\n    ";
+    if (p.outcomes().empty()) cout << "(no hands yet)";
+    for (map<string, int>::const_iterator it = p.outcomes().begin(); it != p.outcomes().end(); ++it)
+        cout << it->first << ": " << it->second << "   ";
+    cout << '\n';
+}
+
+void Game::lookupPlayer() const {
+    string name = Input::toUpper(Input::readLine("  Player name: "));
+    unordered_map<string, Player*>::const_iterator it = byName_.find(name);
+    if (it == byName_.end()) cout << "  ! No player named \"" << name << "\".\n";
+    else showPlayerStats(*it->second);
+}
+
+void Game::showShoeInfo() const {
+    cout << '\n';
+    shoe_.printComposition(cout);
+    cout << "  Integrity check (every card accounted for): "
+         << (shoe_.verifyIntegrity(list<Card>()) ? "PASSED" : "FAILED") << '\n';
+}
+
+void Game::findCard() const {
+    string text = Input::readLine("  Card to look for (e.g. AS, 10H, QD): ");
+    Card c;
+    if (!Card::fromString(text, c)) {
+        cout << "  ! \"" << text << "\" is not a card. Use rank + suit letter.\n";
+        return;
+    }
+    cout << "  " << c << (shoe_.contains(c) ? " is still in the shoe" : " is NOT in the shoe")
+         << " (" << shoe_.remainingOfRank(c.rank()) << " card(s) of rank "
+         << c.rankName() << " left in any suit).\n";
+}
+
+void Game::finalReport() {
+    cout << '\n' << LINE << "\n  FINAL STANDINGS after " << round_ << " round(s)\n" << LINE << '\n';
+
+    list<const Player*> everyone;
+    for (const unique_ptr<Player>& p : seats_)    everyone.push_back(p.get());
+    for (const unique_ptr<Player>& p : departed_) everyone.push_back(p.get());
+
+    multimap<int, const Player*, greater<int>> board;
+    for (const Player* p : everyone) board.insert(make_pair(p->chips(), p));
+    int place = 1;
+    for (const auto& entry : board) {
+        const Player* p = entry.second;
+        cout << "  " << place++ << ". " << left << setw(10) << p->name() << setw(14)
+             << p->kind() << right << " $" << setw(5) << p->chips() << "  ("
+             << money(p->chips() - p->startingChips()) << ")\n";
+    }
+
+    for (const Player* p : everyone) showPlayerStats(*p);
+
+    if (!everyone.empty()) {
+        auto byPeak = [](const Player* a, const Player* b) { return a->peakChips() < b->peakChips(); };
+        auto byChips = [](const Player* a, const Player* b) { return a->chips() < b->chips(); };
+        const Player* best = *max_element(everyone.begin(), everyone.end(), byPeak);
+        const Player* worst = *min_element(everyone.begin(), everyone.end(), byChips);
+        cout << "\n  Biggest stack at any point:  " << best->name() << " ($" << best->peakChips() << ")\n"
+             << "  Smallest final stack:        " << worst->name() << " ($" << worst->chips() << ")\n";
+
+        list<int> stacks;
+        transform(everyone.begin(), everyone.end(), back_inserter(stacks),
+                  [](const Player* p) { return p->chips(); });
+        cout << "  Total chips held by players: $" << accumulate(stacks.begin(), stacks.end(), 0)
+             << " of $" << cfg_.startingChips * static_cast<int>(everyone.size()) << '\n';
+    }
+
+    if (!dealerTotals_.empty()) {
+        long busts = distance(dealerTotals_.upper_bound(21), dealerTotals_.end());
+        cout << "  Dealer results: busted " << busts << " of " << dealerTotals_.size()
+             << " rounds; stood on 17 " << dealerTotals_.count(17) << " time(s), "
+             << "made 21 " << dealerTotals_.count(21) << " time(s)\n";
+    }
+
+    if (!events_.empty()) {
+        cout << "\n  Recent notable events (newest first):\n";
+        int shown = 0;
+        for (forward_list<string>::const_iterator it = events_.begin();
+             it != events_.end() && shown < 8; ++it, ++shown)
+            cout << "    - " << *it << '\n';
+    }
+
+    for (const Player* p : everyone)
+        if (p->isHuman() && p->chips() > 0)
+            scores_.add(ScoreEntry{p->name(), p->chips(), round_});
+    scores_.save();
+    scores_.print(cout, 5);
+}
