@@ -1,0 +1,749 @@
+
+  ____  _            _    _            _    
+ | __ )| | __ _  ___| | _(_) __ _  ___| | __
+ |  _ \| |/ _` |/ __| |/ / |/ _` |/ __| |/ /
+ | |_) | | (_| | (__|   <| | (_| | (__|   < 
+ |____/|_|\__,_|\___|_|\_\/ |\__,_|\___|_|\_\
+                        |__/   CSC/CIS 17C Project 1
+
+===== MAIN MENU =====
+  1. Play Blackjack
+  2. Rules
+  3. Basic strategy chart
+  4. High scores
+  5. Quit
+Choice: 1
+
+==============================================================
+  TABLE SETUP   (2-deck shoe, $500 each, bets $10-$500)
+==============================================================
+Number of human players (1-4): 1
+  Name for player 1: Alice
+Number of computer players (0-4): 3
+
+Seated at the table:
+  Seat 1: Alice        (Human)
+  Seat 2: Ava          (Bot-Basic)
+  Seat 3: Ben          (Bot-Counter)
+  Seat 4: Cleo         (Bot-Cautious)
+
+==============================================================
+  ROUND 1      (104 cards left in shoe)
+==============================================================
+
+-- Place your bets --
+  Alice, you have $500.
+  Enter your bet ($10-$500): 50
+  Ava (Bot-Basic) bets $20
+  Ben (Bot-Counter) bets $10
+  Cleo (Bot-Cautious) bets $10
+
+  Dealer: [AS] [??]
+  Alice     : [4C] [9D]  (13)   bet $50
+  Ava       : [10D] [3S]  (13)   bet $20
+  Ben       : [3D] [7C]  (10)   bet $10
+  Cleo      : [QS] [AD]  (soft 21) BLACKJACK   bet $10
+
+-- Insurance --
+  Alice, your hand: [4C] [9D]  (13)
+  Dealer shows an Ace. Take insurance for $25? (Y/N): Y
+  Alice takes insurance for $25
+  Ava declines insurance
+  Ben declines insurance
+  Cleo declines insurance
+
+  Dealer peeks at the hole card... BLACKJACK!
+  Dealer's hand: [AS] [QD]  (soft 21) BLACKJACK
+
+==============================================================
+  RESULTS - dealer: [AS] [QD]  (soft 21) BLACKJACK
+==============================================================
+  Alice's insurance pays $50
+  Alice         [4C] [9D]  (13)                    Loss       -$50
+                              Alice now has $500  (round +$0)
+  Ava           [10D] [3S]  (13)                   Loss       -$20
+                              Ava now has $480  (round -$20)
+  Ben           [3D] [7C]  (10)                    Loss       -$10
+                              Ben now has $490  (round -$10)
+  Cleo          [QS] [AD]  (soft 21) BLACKJACK     Push        +$0
+                              Cleo now has $500  (round +$0)
+
+--------------------------------------------------------------
+  [C]ontinue  [S]tandings  [H]istory  [P]layer stats
+  [K] Shoe info  [F]ind a card  [Q]uit game
+  Choice: C
+
+==============================================================
+  ROUND 2      (94 cards left in shoe)
+==============================================================
+
+-- Place your bets --
+  Alice, you have $500.
+  Enter your bet ($10-$500): 50
+  Ava (Bot-Basic) bets $20
+  Ben (Bot-Counter) bets $10
+  Cleo (Bot-Cautious) bets $10
+
+  Dealer: [2S] [??]
+  Alice     : [2D] [6S]  (8)   bet $50
+  Ava       : [5D] [8C]  (13)   bet $20
+  Ben       : [QH] [3H]  (13)   bet $10
+  Cleo      : [JH] [7C]  (17)   bet $10
+
+--------------------------------------------------------------
+  Alice's turn (Human)   dealer shows [2S]
+  Hand: [2D] [6S]  (8)   bet $50
+  [H] Hit  [S] Stand  [D] Double  [R] Surrender  [?] Hint : H
+  Draws [4S] -> 12
+  Hand: [2D] [6S] [4S]  (12)   bet $50
+  [H] Hit  [S] Stand  [?] Hint : H
+  Draws [7H] -> 19
+  Hand: [2D] [6S] [4S] [7H]  (19)   bet $50
+  [H] Hit  [S] Stand  [?] Hint : S
+
+--------------------------------------------------------------
+  Ava's turn (Bot-Basic)   dealer shows [2S]
+  Hand: [5D] [8C]  (13)   bet $20
+  Ava chooses to Stand.
+
+--------------------------------------------------------------
+  Ben's turn (Bot-Counter)   dealer shows [2S]
+  Hand: [QH] [3H]  (13)   bet $10
+  Ben chooses to Stand.
+
+--------------------------------------------------------------
+  Cleo's turn (Bot-Cautious)   dealer shows [2S]
+  Hand: [JH] [7C]  (17)   bet $10
+  Cleo chooses to Stand.
+
+--------------------------------------------------------------
+  Dealer reveals: [2S] [5C]  (7)
+  Dealer draws [3C] -> 10
+  Dealer draws [3D] -> 13
+  Dealer draws [AC] -> 14
+  Dealer draws [KH] -> 24
+  Dealer BUSTS with 24!
+
+==============================================================
+  RESULTS - dealer: [2S] [5C] [3C] [3D] [AC] [KH]  (24) BUST
+==============================================================
+  Alice         [2D] [6S] [4S] [7H]  (19)          Win        +$50
+                              Alice now has $550  (round +$50)
+  Ava           [5D] [8C]  (13)                    Win        +$20
+                              Ava now has $500  (round +$20)
+  Ben           [QH] [3H]  (13)                    Win        +$10
+                              Ben now has $500  (round +$10)
+  Cleo          [JH] [7C]  (17)                    Win        +$10
+                              Cleo now has $510  (round +$10)
+
+--------------------------------------------------------------
+  [C]ontinue  [S]tandings  [H]istory  [P]layer stats
+  [K] Shoe info  [F]ind a card  [Q]uit game
+  Choice: S
+
+  CURRENT STANDINGS after round 2
+  1. Alice (Human)          $550
+  2. Cleo (Bot-Cautious)    $510
+  3. Ava (Bot-Basic)        $500
+  4. Ben (Bot-Counter)      $500
+
+--------------------------------------------------------------
+  [C]ontinue  [S]tandings  [H]istory  [P]layer stats
+  [K] Shoe info  [F]ind a card  [Q]uit game
+  Choice: H
+
+  Round 2  dealer [2S] [5C] [3C] [3D] [AC] [KH]  (24) BUST
+    Alice         [2D] [6S] [4S] [7H]  (19)          Win        +$50
+    Ava           [5D] [8C]  (13)                    Win        +$20
+    Ben           [QH] [3H]  (13)                    Win        +$10
+    Cleo          [JH] [7C]  (17)                    Win        +$10
+
+  Round 1  dealer [AS] [QD]  (soft 21) BLACKJACK
+    Alice         [4C] [9D]  (13)                    Loss       -$50
+    Ava           [10D] [3S]  (13)                   Loss       -$20
+    Ben           [3D] [7C]  (10)                    Loss       -$10
+    Cleo          [QS] [AD]  (soft 21) BLACKJACK     Push        +$0
+
+--------------------------------------------------------------
+  [C]ontinue  [S]tandings  [H]istory  [P]layer stats
+  [K] Shoe info  [F]ind a card  [Q]uit game
+  Choice: P
+  Player name: Ava
+
+  Ava (Bot-Basic)  chips $500  peak $500  hands 2  win rate 50.0%
+    Loss: 1   Win: 1   
+
+--------------------------------------------------------------
+  [C]ontinue  [S]tandings  [H]istory  [P]layer stats
+  [K] Shoe info  [F]ind a card  [Q]uit game
+  Choice: K
+
+  Shoe: 2 deck(s), 78 of 104 cards left, 26 in discard tray
+  Remaining by rank: A:5 2:6 3:3 4:6 5:6 6:7 7:5 8:7 9:7 10:7 J:7 Q:5 K:7 
+  Ten-value density: 33.3%   Hi-Lo running count: +3   true count: +2.0
+  Integrity check (every card accounted for): PASSED
+
+--------------------------------------------------------------
+  [C]ontinue  [S]tandings  [H]istory  [P]layer stats
+  [K] Shoe info  [F]ind a card  [Q]uit game
+  Choice: F
+  Card to look for (e.g. AS, 10H, QD): AS
+  [AS] is still in the shoe (5 card(s) of rank A left in any suit).
+
+--------------------------------------------------------------
+  [C]ontinue  [S]tandings  [H]istory  [P]layer stats
+  [K] Shoe info  [F]ind a card  [Q]uit game
+  Choice: C
+
+==============================================================
+  ROUND 3      (78 cards left in shoe)
+==============================================================
+
+-- Place your bets --
+  Alice, you have $550.
+  Enter your bet ($10-$500): 50
+  Ava (Bot-Basic) bets $20
+  Ben (Bot-Counter) bets $20
+  Cleo (Bot-Cautious) bets $10
+
+  Dealer: [AC] [??]
+  Alice     : [AH] [AS]  (soft 12)   bet $50
+  Ava       : [KS] [4C]  (14)   bet $20
+  Ben       : [10D] [9S]  (19)   bet $20
+  Cleo      : [QS] [2H]  (12)   bet $10
+
+-- Insurance --
+  Alice, your hand: [AH] [AS]  (soft 12)
+  Dealer shows an Ace. Take insurance for $25? (Y/N): Y
+  Alice takes insurance for $25
+  Ava declines insurance
+  Ben declines insurance
+  Cleo declines insurance
+
+  Dealer peeks at the hole card... BLACKJACK!
+  Dealer's hand: [AC] [10S]  (soft 21) BLACKJACK
+
+==============================================================
+  RESULTS - dealer: [AC] [10S]  (soft 21) BLACKJACK
+==============================================================
+  Alice's insurance pays $50
+  Alice         [AH] [AS]  (soft 12)               Loss       -$50
+                              Alice now has $550  (round +$0)
+  Ava           [KS] [4C]  (14)                    Loss       -$20
+                              Ava now has $480  (round -$20)
+  Ben           [10D] [9S]  (19)                   Loss       -$20
+                              Ben now has $480  (round -$20)
+  Cleo          [QS] [2H]  (12)                    Loss       -$10
+                              Cleo now has $500  (round -$10)
+
+--------------------------------------------------------------
+  [C]ontinue  [S]tandings  [H]istory  [P]layer stats
+  [K] Shoe info  [F]ind a card  [Q]uit game
+  Choice: C
+
+==============================================================
+  ROUND 4      (68 cards left in shoe)
+==============================================================
+
+-- Place your bets --
+  Alice, you have $550.
+  Enter your bet ($10-$500): 50
+  Ava (Bot-Basic) bets $20
+  Ben (Bot-Counter) bets $10
+  Cleo (Bot-Cautious) bets $10
+
+  Dealer: [QH] [??]
+  Alice     : [9D] [4D]  (13)   bet $50
+  Ava       : [JD] [KC]  (20)   bet $20
+  Ben       : [10C] [9H]  (19)   bet $10
+  Cleo      : [JS] [2C]  (12)   bet $10
+
+  Dealer peeks at the hole card... no Blackjack.
+
+--------------------------------------------------------------
+  Alice's turn (Human)   dealer shows [QH]
+  Hand: [9D] [4D]  (13)   bet $50
+  [H] Hit  [S] Stand  [D] Double  [R] Surrender  [?] Hint : H
+  Draws [6S] -> 19
+  Hand: [9D] [4D] [6S]  (19)   bet $50
+  [H] Hit  [S] Stand  [?] Hint : S
+
+--------------------------------------------------------------
+  Ava's turn (Bot-Basic)   dealer shows [QH]
+  Hand: [JD] [KC]  (20)   bet $20
+  Ava chooses to Stand.
+
+--------------------------------------------------------------
+  Ben's turn (Bot-Counter)   dealer shows [QH]
+  Hand: [10C] [9H]  (19)   bet $10
+  Ben chooses to Stand.
+
+--------------------------------------------------------------
+  Cleo's turn (Bot-Cautious)   dealer shows [QH]
+  Hand: [JS] [2C]  (12)   bet $10
+  Cleo chooses to Stand.
+
+--------------------------------------------------------------
+  Dealer reveals: [QH] [JC]  (20)
+  Dealer stands on 20.
+
+==============================================================
+  RESULTS - dealer: [QH] [JC]  (20)
+==============================================================
+  Alice         [9D] [4D] [6S]  (19)               Loss       -$50
+                              Alice now has $500  (round -$50)
+  Ava           [JD] [KC]  (20)                    Push        +$0
+                              Ava now has $480  (round +$0)
+  Ben           [10C] [9H]  (19)                   Loss       -$10
+                              Ben now has $470  (round -$10)
+  Cleo          [JS] [2C]  (12)                    Loss       -$10
+                              Cleo now has $490  (round -$10)
+
+--------------------------------------------------------------
+  [C]ontinue  [S]tandings  [H]istory  [P]layer stats
+  [K] Shoe info  [F]ind a card  [Q]uit game
+  Choice: C
+
+==============================================================
+  ROUND 5      (57 cards left in shoe)
+==============================================================
+
+-- Place your bets --
+  Alice, you have $500.
+  Enter your bet ($10-$500): 50
+  Ava (Bot-Basic) bets $20
+  Ben (Bot-Counter) bets $10
+  Cleo (Bot-Cautious) bets $10
+
+  Dealer: [8S] [??]
+  Alice     : [8H] [10S]  (18)   bet $50
+  Ava       : [KC] [QC]  (20)   bet $20
+  Ben       : [QD] [5S]  (15)   bet $10
+  Cleo      : [6D] [8S]  (14)   bet $10
+
+--------------------------------------------------------------
+  Alice's turn (Human)   dealer shows [8S]
+  Hand: [8H] [10S]  (18)   bet $50
+  [H] Hit  [S] Stand  [D] Double  [R] Surrender  [?] Hint : S
+
+--------------------------------------------------------------
+  Ava's turn (Bot-Basic)   dealer shows [8S]
+  Hand: [KC] [QC]  (20)   bet $20
+  Ava chooses to Stand.
+
+--------------------------------------------------------------
+  Ben's turn (Bot-Counter)   dealer shows [8S]
+  Hand: [QD] [5S]  (15)   bet $10
+  Ben chooses to Hit.
+  Draws [10H] -> 25  BUST!
+  Hand: [QD] [5S] [10H]  (25) BUST
+
+--------------------------------------------------------------
+  Cleo's turn (Bot-Cautious)   dealer shows [8S]
+  Hand: [6D] [8S]  (14)   bet $10
+  Cleo chooses to Stand.
+
+--------------------------------------------------------------
+  Dealer reveals: [8S] [6C]  (14)
+  Dealer draws [9S] -> 23
+  Dealer BUSTS with 23!
+
+==============================================================
+  RESULTS - dealer: [8S] [6C] [9S]  (23) BUST
+==============================================================
+  Alice         [8H] [10S]  (18)                   Win        +$50
+                              Alice now has $550  (round +$50)
+  Ava           [KC] [QC]  (20)                    Win        +$20
+                              Ava now has $500  (round +$20)
+  Ben           [QD] [5S] [10H]  (25) BUST         Bust       -$10
+                              Ben now has $460  (round -$10)
+  Cleo          [6D] [8S]  (14)                    Win        +$10
+                              Cleo now has $500  (round +$10)
+
+--------------------------------------------------------------
+  [C]ontinue  [S]tandings  [H]istory  [P]layer stats
+  [K] Shoe info  [F]ind a card  [Q]uit game
+  Choice: C
+
+==============================================================
+  ROUND 6      (45 cards left in shoe)
+==============================================================
+
+-- Place your bets --
+  Alice, you have $550.
+  Enter your bet ($10-$500): 50
+  Ava (Bot-Basic) bets $20
+  Ben (Bot-Counter) bets $10
+  Cleo (Bot-Cautious) bets $10
+
+  Dealer: [6C] [??]
+  Alice     : [8D] [JS]  (18)   bet $50
+  Ava       : [5H] [2S]  (7)   bet $20
+  Ben       : [QC] [8C]  (18)   bet $10
+  Cleo      : [4H] [5S]  (9)   bet $10
+
+--------------------------------------------------------------
+  Alice's turn (Human)   dealer shows [6C]
+  Hand: [8D] [JS]  (18)   bet $50
+  [H] Hit  [S] Stand  [D] Double  [R] Surrender  [?] Hint : S
+
+--------------------------------------------------------------
+  Ava's turn (Bot-Basic)   dealer shows [6C]
+  Hand: [5H] [2S]  (7)   bet $20
+  Ava chooses to Hit.
+  Draws [2D] -> 9
+  Hand: [5H] [2S] [2D]  (9)   bet $20
+  Ava chooses to Hit.
+  Draws [6H] -> 15
+  Hand: [5H] [2S] [2D] [6H]  (15)   bet $20
+  Ava chooses to Stand.
+
+--------------------------------------------------------------
+  Ben's turn (Bot-Counter)   dealer shows [6C]
+  Hand: [QC] [8C]  (18)   bet $10
+  Ben chooses to Stand.
+
+--------------------------------------------------------------
+  Cleo's turn (Bot-Cautious)   dealer shows [6C]
+  Hand: [4H] [5S]  (9)   bet $10
+  Cleo chooses to Hit.
+  Draws [6D] -> 15
+  Hand: [4H] [5S] [6D]  (15)   bet $10
+  Cleo chooses to Stand.
+
+--------------------------------------------------------------
+  Dealer reveals: [6C] [KD]  (16)
+  Dealer draws [KS] -> 26
+  Dealer BUSTS with 26!
+
+==============================================================
+  RESULTS - dealer: [6C] [KD] [KS]  (26) BUST
+==============================================================
+  Alice         [8D] [JS]  (18)                    Win        +$50
+                              Alice now has $600  (round +$50)
+  Ava           [5H] [2S] [2D] [6H]  (15)          Win        +$20
+                              Ava now has $520  (round +$20)
+  Ben           [QC] [8C]  (18)                    Win        +$10
+                              Ben now has $470  (round +$10)
+  Cleo          [4H] [5S] [6D]  (15)               Win        +$10
+                              Cleo now has $510  (round +$10)
+
+--------------------------------------------------------------
+  [C]ontinue  [S]tandings  [H]istory  [P]layer stats
+  [K] Shoe info  [F]ind a card  [Q]uit game
+  Choice: C
+
+==============================================================
+  ROUND 7      (31 cards left in shoe)
+==============================================================
+
+-- Place your bets --
+  Alice, you have $600.
+  Enter your bet ($10-$500): 50
+  Ava (Bot-Basic) bets $20
+  Ben (Bot-Counter) bets $10
+  Cleo (Bot-Cautious) bets $10
+
+  Dealer: [5H] [??]
+  Alice     : [4H] [4D]  (8)   bet $50
+  Ava       : [10H] [2H]  (12)   bet $20
+  Ben       : [3H] [6H]  (9)   bet $10
+  Cleo      : [AH] [9C]  (soft 20)   bet $10
+
+--------------------------------------------------------------
+  Alice's turn (Human)   dealer shows [5H]
+  Hand: [4H] [4D]  (8)   bet $50
+  [H] Hit  [S] Stand  [D] Double  [P] Split  [R] Surrender  [?] Hint : P
+  Splits! Now playing 2 hands.
+  Hand 1: [4H] [7S]  (11)   bet $50
+  [H] Hit  [S] Stand  [D] Double  [?] Hint : D
+  Doubles to $100, draws [7S] -> 18
+  Hand 2: [4D] [9C]  (13)   bet $50
+  [H] Hit  [S] Stand  [D] Double  [?] Hint : S
+
+--------------------------------------------------------------
+  Ava's turn (Bot-Basic)   dealer shows [5H]
+  Hand: [10H] [2H]  (12)   bet $20
+  Ava chooses to Stand.
+
+--------------------------------------------------------------
+  Ben's turn (Bot-Counter)   dealer shows [5H]
+  Hand: [3H] [6H]  (9)   bet $10
+  Ben chooses to Double.
+  Doubles to $20, draws [7D] -> 16
+
+--------------------------------------------------------------
+  Cleo's turn (Bot-Cautious)   dealer shows [5H]
+  Hand: [AH] [9C]  (soft 20)   bet $10
+  Cleo chooses to Stand.
+
+--------------------------------------------------------------
+  Dealer reveals: [5H] [8H]  (13)
+  Dealer draws [JC] -> 23
+  Dealer BUSTS with 23!
+
+==============================================================
+  RESULTS - dealer: [5H] [8H] [JC]  (23) BUST
+==============================================================
+  Alice     #1  [4H] [7S] [7S]  (18)               Win       +$100
+  Alice     #2  [4D] [9C]  (13)                    Win        +$50
+                              Alice now has $750  (round +$150)
+  Ava           [10H] [2H]  (12)                   Win        +$20
+                              Ava now has $540  (round +$20)
+  >> Ava is on a HOT STREAK - 3+ wins in a row!
+  Ben           [3H] [6H] [7D]  (16)               Win        +$20
+                              Ben now has $490  (round +$20)
+  Cleo          [AH] [9C]  (soft 20)               Win        +$10
+                              Cleo now has $520  (round +$10)
+  >> Cleo is on a HOT STREAK - 3+ wins in a row!
+
+--------------------------------------------------------------
+  [C]ontinue  [S]tandings  [H]istory  [P]layer stats
+  [K] Shoe info  [F]ind a card  [Q]uit game
+  Choice: C
+
+*** Cut card reached - shuffling the shoe ***
+
+==============================================================
+  ROUND 8      (104 cards left in shoe)
+==============================================================
+
+-- Place your bets --
+  Alice, you have $750.
+  Enter your bet ($10-$500): 50
+  Ava (Bot-Basic) bets $20
+  Ben (Bot-Counter) bets $10
+  Cleo (Bot-Cautious) bets $10
+
+  Dealer: [JD] [??]
+  Alice     : [9S] [10S]  (19)   bet $50
+  Ava       : [5S] [2D]  (7)   bet $20
+  Ben       : [JH] [2H]  (12)   bet $10
+  Cleo      : [KS] [4D]  (14)   bet $10
+
+  Dealer peeks at the hole card... no Blackjack.
+
+--------------------------------------------------------------
+  Alice's turn (Human)   dealer shows [JD]
+  Hand: [9S] [10S]  (19)   bet $50
+  [H] Hit  [S] Stand  [D] Double  [R] Surrender  [?] Hint : S
+
+--------------------------------------------------------------
+  Ava's turn (Bot-Basic)   dealer shows [JD]
+  Hand: [5S] [2D]  (7)   bet $20
+  Ava chooses to Hit.
+  Draws [10S] -> 17
+  Hand: [5S] [2D] [10S]  (17)   bet $20
+  Ava chooses to Stand.
+
+--------------------------------------------------------------
+  Ben's turn (Bot-Counter)   dealer shows [JD]
+  Hand: [JH] [2H]  (12)   bet $10
+  Ben chooses to Hit.
+  Draws [5H] -> 17
+  Hand: [JH] [2H] [5H]  (17)   bet $10
+  Ben chooses to Stand.
+
+--------------------------------------------------------------
+  Cleo's turn (Bot-Cautious)   dealer shows [JD]
+  Hand: [KS] [4D]  (14)   bet $10
+  Cleo chooses to Stand.
+
+--------------------------------------------------------------
+  Dealer reveals: [JD] [2C]  (12)
+  Dealer draws [3H] -> 15
+  Dealer draws [10H] -> 25
+  Dealer BUSTS with 25!
+
+==============================================================
+  RESULTS - dealer: [JD] [2C] [3H] [10H]  (25) BUST
+==============================================================
+  Alice         [9S] [10S]  (19)                   Win        +$50
+                              Alice now has $800  (round +$50)
+  Ava           [5S] [2D] [10S]  (17)              Win        +$20
+                              Ava now has $560  (round +$20)
+  Ben           [JH] [2H] [5H]  (17)               Win        +$10
+                              Ben now has $500  (round +$10)
+  >> Ben is on a HOT STREAK - 3+ wins in a row!
+  Cleo          [KS] [4D]  (14)                    Win        +$10
+                              Cleo now has $530  (round +$10)
+
+--------------------------------------------------------------
+  [C]ontinue  [S]tandings  [H]istory  [P]layer stats
+  [K] Shoe info  [F]ind a card  [Q]uit game
+  Choice: C
+
+==============================================================
+  ROUND 9      (90 cards left in shoe)
+==============================================================
+
+-- Place your bets --
+  Alice, you have $800.
+  Enter your bet ($10-$500): 50
+  Ava (Bot-Basic) bets $20
+  Ben (Bot-Counter) bets $10
+  Cleo (Bot-Cautious) bets $10
+
+  Dealer: [7D] [??]
+  Alice     : [5H] [10C]  (15)   bet $50
+  Ava       : [7H] [AS]  (soft 18)   bet $20
+  Ben       : [4S] [QS]  (14)   bet $10
+  Cleo      : [QD] [4H]  (14)   bet $10
+
+--------------------------------------------------------------
+  Alice's turn (Human)   dealer shows [7D]
+  Hand: [5H] [10C]  (15)   bet $50
+  [H] Hit  [S] Stand  [D] Double  [R] Surrender  [?] Hint : H
+  Draws [QC] -> 25  BUST!
+  Hand: [5H] [10C] [QC]  (25) BUST
+
+--------------------------------------------------------------
+  Ava's turn (Bot-Basic)   dealer shows [7D]
+  Hand: [7H] [AS]  (soft 18)   bet $20
+  Ava chooses to Stand.
+
+--------------------------------------------------------------
+  Ben's turn (Bot-Counter)   dealer shows [7D]
+  Hand: [4S] [QS]  (14)   bet $10
+  Ben chooses to Hit.
+  Draws [7C] -> 21
+  Hand: [4S] [QS] [7C]  (21)   bet $10
+  21 - standing automatically.
+
+--------------------------------------------------------------
+  Cleo's turn (Bot-Cautious)   dealer shows [7D]
+  Hand: [QD] [4H]  (14)   bet $10
+  Cleo chooses to Stand.
+
+--------------------------------------------------------------
+  Dealer reveals: [7D] [AD]  (soft 18)
+  Dealer stands on 18.
+
+==============================================================
+  RESULTS - dealer: [7D] [AD]  (soft 18)
+==============================================================
+  Alice         [5H] [10C] [QC]  (25) BUST         Bust       -$50
+                              Alice now has $750  (round -$50)
+  Ava           [7H] [AS]  (soft 18)               Push        +$0
+                              Ava now has $560  (round +$0)
+  Ben           [4S] [QS] [7C]  (21)               Win        +$10
+                              Ben now has $510  (round +$10)
+  Cleo          [QD] [4H]  (14)                    Loss       -$10
+                              Cleo now has $520  (round -$10)
+
+--------------------------------------------------------------
+  [C]ontinue  [S]tandings  [H]istory  [P]layer stats
+  [K] Shoe info  [F]ind a card  [Q]uit game
+  Choice: C
+
+==============================================================
+  ROUND 10      (78 cards left in shoe)
+==============================================================
+
+-- Place your bets --
+  Alice, you have $750.
+  Enter your bet ($10-$500): 50
+  Ava (Bot-Basic) bets $20
+  Ben (Bot-Counter) bets $10
+  Cleo (Bot-Cautious) bets $10
+
+  Dealer: [KD] [??]
+  Alice     : [KH] [5C]  (15)   bet $50
+  Ava       : [10H] [QH]  (20)   bet $20
+  Ben       : [8C] [6S]  (14)   bet $10
+  Cleo      : [AD] [QS]  (soft 21) BLACKJACK   bet $10
+
+  Dealer peeks at the hole card... no Blackjack.
+
+--------------------------------------------------------------
+  Alice's turn (Human)   dealer shows [KD]
+  Hand: [KH] [5C]  (15)   bet $50
+  [H] Hit  [S] Stand  [D] Double  [R] Surrender  [?] Hint : R
+  Surrenders - half the bet ($25) is returned.
+
+--------------------------------------------------------------
+  Ava's turn (Bot-Basic)   dealer shows [KD]
+  Hand: [10H] [QH]  (20)   bet $20
+  Ava chooses to Stand.
+
+--------------------------------------------------------------
+  Ben's turn (Bot-Counter)   dealer shows [KD]
+  Hand: [8C] [6S]  (14)   bet $10
+  Ben chooses to Hit.
+  Draws [3H] -> 17
+  Hand: [8C] [6S] [3H]  (17)   bet $10
+  Ben chooses to Stand.
+
+--------------------------------------------------------------
+  Cleo's turn (Bot-Cautious)   dealer shows [KD]
+  Hand: [AD] [QS]  (soft 21) BLACKJACK  - pays 3:2!
+
+--------------------------------------------------------------
+  Dealer reveals: [KD] [8S]  (18)
+  Dealer stands on 18.
+
+==============================================================
+  RESULTS - dealer: [KD] [8S]  (18)
+==============================================================
+  Alice         [KH] [5C]  (15)                    Surrender  -$25
+                              Alice now has $725  (round -$25)
+  Ava           [10H] [QH]  (20)                   Win        +$20
+                              Ava now has $580  (round +$20)
+  Ben           [8C] [6S] [3H]  (17)               Loss       -$10
+                              Ben now has $500  (round -$10)
+  Cleo          [AD] [QS]  (soft 21) BLACKJACK     Blackjack  +$15
+                              Cleo now has $535  (round +$15)
+
+--------------------------------------------------------------
+  [C]ontinue  [S]tandings  [H]istory  [P]layer stats
+  [K] Shoe info  [F]ind a card  [Q]uit game
+  Choice: Q
+
+==============================================================
+  FINAL STANDINGS after 10 round(s)
+==============================================================
+  1. Alice     Human          $  725  (+$225)
+  2. Ava       Bot-Basic      $  580  (+$80)
+  3. Cleo      Bot-Cautious   $  535  (+$35)
+  4. Ben       Bot-Counter    $  500  (+$0)
+
+  Alice (Human)  chips $725  peak $800  hands 11  win rate 54.5%
+    Bust: 1   Loss: 3   Surrender: 1   Win: 6   
+
+  Ava (Bot-Basic)  chips $580  peak $580  hands 10  win rate 60.0%
+    Loss: 2   Push: 2   Win: 6   
+
+  Ben (Bot-Counter)  chips $500  peak $510  hands 10  win rate 50.0%
+    Bust: 1   Loss: 4   Win: 5   
+
+  Cleo (Bot-Cautious)  chips $535  peak $535  hands 10  win rate 60.0%
+    Blackjack: 1   Loss: 3   Push: 1   Win: 5   
+
+  Biggest stack at any point:  Alice ($800)
+  Smallest final stack:        Ben ($500)
+  Total chips held by players: $2340 of $2000
+  Dealer results: busted 5 of 10 rounds; stood on 17 0 time(s), made 21 2 time(s)
+
+  Recent notable events (newest first):
+    - Round 10: Cleo Blackjack
+    - Round 8: Ben hot streak
+    - Round 8: dealer busted with 25
+    - Round 8: shoe reshuffled
+    - Round 7: Cleo hot streak
+    - Round 7: Ava hot streak
+    - Round 7: dealer busted with 23
+    - Round 6: dealer busted with 26
+
+===== ALL-TIME HIGH SCORES =====
+  Rank  Name          Chips   Rounds
+     1  Alice           725       10
+
+===== MAIN MENU =====
+  1. Play Blackjack
+  2. Rules
+  3. Basic strategy chart
+  4. High scores
+  5. Quit
+Choice: 5
+
+Thanks for playing!

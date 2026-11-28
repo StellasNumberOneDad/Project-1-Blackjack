@@ -1,0 +1,191 @@
+
+  ____  _            _    _            _    
+ | __ )| | __ _  ___| | _(_) __ _  ___| | __
+ |  _ \| |/ _` |/ __| |/ / |/ _` |/ __| |/ /
+ | |_) | | (_| | (__|   <| | (_| | (__|   < 
+ |____/|_|\__,_|\___|_|\_\/ |\__,_|\___|_|\_\
+                        |__/   CSC/CIS 17C Project 1
+
+===== MAIN MENU =====
+  1. Play Blackjack
+  2. Rules
+  3. Basic strategy chart
+  4. High scores
+  5. Quit
+Choice: abc
+  ! "abc" is not a whole number. Try again.
+Choice: 9
+  ! Out of range - enter a number from 1 to 5.
+Choice: 1
+
+==============================================================
+  TABLE SETUP   (2-deck shoe, $500 each, bets $10-$500)
+==============================================================
+Number of human players (1-4): 0
+  ! Out of range - enter a number from 1 to 4.
+Number of human players (1-4): 2
+  Name for player 1: 
+  ! Names must be 1-12 letters/digits.
+  Name for player 1: Alice
+  Name for player 2: alice
+  ! That name is already taken at this table.
+  Name for player 2: Dealer
+  ! That name is already taken at this table.
+  Name for player 2: Bob!!
+Number of computer players (0-3): 5
+  ! Out of range - enter a number from 0 to 3.
+Number of computer players (0-3): 1
+
+Seated at the table:
+  Seat 1: Alice        (Human)
+  Seat 2: Bob          (Human)
+  Seat 3: Ava          (Bot-Basic)
+
+==============================================================
+  ROUND 1      (104 cards left in shoe)
+==============================================================
+
+-- Place your bets --
+  Alice, you have $500.
+  Enter your bet ($10-$500): 5
+  ! Out of range - enter a number from 10 to 500.
+  Enter your bet ($10-$500): 1000
+  ! Out of range - enter a number from 10 to 500.
+  Enter your bet ($10-$500): ten
+  ! "ten" is not a whole number. Try again.
+  Enter your bet ($10-$500): 25
+  Bob, you have $500.
+  Enter your bet ($10-$500): 25.5
+  ! "25.5" is not a whole number. Try again.
+  Enter your bet ($10-$500): 30
+  Ava (Bot-Basic) bets $20
+
+  Dealer: [KC] [??]
+  Alice     : [10C] [8C]  (18)   bet $25
+  Bob       : [2D] [8H]  (10)   bet $30
+  Ava       : [10H] [5H]  (15)   bet $20
+
+  Dealer peeks at the hole card... no Blackjack.
+
+--------------------------------------------------------------
+  Alice's turn (Human)   dealer shows [KC]
+  Hand: [10C] [8C]  (18)   bet $25
+  [H] Hit  [S] Stand  [D] Double  [R] Surrender  [?] Hint : X
+  ! Invalid choice. Valid keys: ? D H R S 
+  [H] Hit  [S] Stand  [D] Double  [R] Surrender  [?] Hint : P
+  ! Invalid choice. Valid keys: ? D H R S 
+  [H] Hit  [S] Stand  [D] Double  [R] Surrender  [?] Hint : hit
+  ! Invalid choice. Valid keys: ? D H R S 
+  [H] Hit  [S] Stand  [D] Double  [R] Surrender  [?] Hint : S
+
+--------------------------------------------------------------
+  Bob's turn (Human)   dealer shows [KC]
+  Hand: [2D] [8H]  (10)   bet $30
+  [H] Hit  [S] Stand  [D] Double  [R] Surrender  [?] Hint : ?
+  >> Basic strategy for 10 vs dealer K: Hit  ->  Hit
+  >> Hi-Lo running count -2, true count -1.1
+  [H] Hit  [S] Stand  [D] Double  [R] Surrender  [?] Hint : D
+  Doubles to $60, draws [3S] -> 13
+
+--------------------------------------------------------------
+  Ava's turn (Bot-Basic)   dealer shows [KC]
+  Hand: [10H] [5H]  (15)   bet $20
+  Ava chooses to Surrender.
+  Surrenders - half the bet ($10) is returned.
+
+--------------------------------------------------------------
+  Dealer reveals: [KC] [KS]  (20)
+  Dealer stands on 20.
+
+==============================================================
+  RESULTS - dealer: [KC] [KS]  (20)
+==============================================================
+  Alice         [10C] [8C]  (18)                   Loss       -$25
+                              Alice now has $475  (round -$25)
+  Bob           [2D] [8H] [3S]  (13)               Loss       -$60
+                              Bob now has $440  (round -$60)
+  Ava           [10H] [5H]  (15)                   Surrender  -$10
+                              Ava now has $490  (round -$10)
+
+--------------------------------------------------------------
+  [C]ontinue  [S]tandings  [H]istory  [P]layer stats
+  [K] Shoe info  [F]ind a card  [Q]uit game
+  Choice: Z
+  ! Invalid choice. Valid keys: C F H K P Q S 
+  Choice: F
+  Card to look for (e.g. AS, 10H, QD): ZZ
+  ! "ZZ" is not a card. Use rank + suit letter.
+
+--------------------------------------------------------------
+  [C]ontinue  [S]tandings  [H]istory  [P]layer stats
+  [K] Shoe info  [F]ind a card  [Q]uit game
+  Choice: F
+  Card to look for (e.g. AS, 10H, QD): 10h
+  [10H] is still in the shoe (6 card(s) of rank 10 left in any suit).
+
+--------------------------------------------------------------
+  [C]ontinue  [S]tandings  [H]istory  [P]layer stats
+  [K] Shoe info  [F]ind a card  [Q]uit game
+  Choice: P
+  Player name: nobody
+  ! No player named "NOBODY".
+
+--------------------------------------------------------------
+  [C]ontinue  [S]tandings  [H]istory  [P]layer stats
+  [K] Shoe info  [F]ind a card  [Q]uit game
+  Choice: P
+  Player name: bob
+
+  Bob (Human)  chips $440  peak $500  hands 1  win rate 0.0%
+    Loss: 1   
+
+--------------------------------------------------------------
+  [C]ontinue  [S]tandings  [H]istory  [P]layer stats
+  [K] Shoe info  [F]ind a card  [Q]uit game
+  Choice: S
+
+  CURRENT STANDINGS after round 1
+  1. Ava (Bot-Basic)        $490
+  2. Alice (Human)          $475
+  3. Bob (Human)            $440
+
+--------------------------------------------------------------
+  [C]ontinue  [S]tandings  [H]istory  [P]layer stats
+  [K] Shoe info  [F]ind a card  [Q]uit game
+  Choice: Q
+
+==============================================================
+  FINAL STANDINGS after 1 round(s)
+==============================================================
+  1. Ava       Bot-Basic      $  490  (-$10)
+  2. Alice     Human          $  475  (-$25)
+  3. Bob       Human          $  440  (-$60)
+
+  Alice (Human)  chips $475  peak $500  hands 1  win rate 0.0%
+    Loss: 1   
+
+  Bob (Human)  chips $440  peak $500  hands 1  win rate 0.0%
+    Loss: 1   
+
+  Ava (Bot-Basic)  chips $490  peak $500  hands 1  win rate 0.0%
+    Surrender: 1   
+
+  Biggest stack at any point:  Alice ($500)
+  Smallest final stack:        Bob ($440)
+  Total chips held by players: $1405 of $1500
+  Dealer results: busted 0 of 1 rounds; stood on 17 0 time(s), made 21 0 time(s)
+
+===== ALL-TIME HIGH SCORES =====
+  Rank  Name          Chips   Rounds
+     1  Alice           475        1
+     2  Bob             440        1
+
+===== MAIN MENU =====
+  1. Play Blackjack
+  2. Rules
+  3. Basic strategy chart
+  4. High scores
+  5. Quit
+Choice: 5
+
+Thanks for playing!
