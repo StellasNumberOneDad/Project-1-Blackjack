@@ -1,0 +1,94 @@
+\# Project 1 – Blackjack
+
+
+
+A C++11 multi-player console Blackjack game. STL is used but there are no std::vectors.
+
+Between 1 and 4 human players can play against a dealer and there can be up to 4 computer players (Basic, Counter,
+
+Cautious and Mimic).
+
+
+
+\* Full report: \[`docs/Project1\_Report.pdf`](docs/Project1\_Report.pdf) (\[source](docs/Project1\_Report.md))
+
+\* 21 source files, 2115 lines of text (1636 lines of code), 11 classes and 13 STL container types.
+
+
+
+\## Compiling and executing
+
+
+
+```bash
+
+make            # builds dist/blackjack
+
+make run        # build and play
+
+make clean      # remove build/ and dist/
+
+```
+
+
+
+Command line arguments include `--seed N`, `--decks N` (between 1 and 8), `--chips N`, `--rounds N`, `--manual-shuffle`,
+
+`--echo` and `--scores FILE`.
+
+
+
+Within NetBeans, create a New Project of type C/C++ Project with Existing Sources and then choose this folder (the
+
+Makefile is used). In other IDEs, add all the src/ files to a new C++ project.
+
+
+
+\## Game rules
+
+
+
+3:2 payout; dealer does not hit on 17 or above and does 'peek'; 2:1 insurance; doubling allowed on any 2 cards (also
+
+after splitting). Players can split into up to 4 hands (split Aces receive one card). Late player surrender is available.
+
+When 75% of the 2 deck shoe has been dealt, it is re-shuffled. The ? command provides basic strategy and Hi-Lo counting
+
+information.
+
+
+
+\## Test executions
+
+
+
+```bash
+
+./dist/blackjack --seed 15  --echo < tests/test1\_full\_game.in        # full 10-round game
+
+./dist/blackjack --seed 3   --echo < tests/test2\_input\_validation.in # bad-input handling
+
+./dist/blackjack --seed 121 --echo < tests/test3\_game\_over.in        # human goes broke
+
+```
+
+
+
+The results of these are shown in `tests/\*.out`.
+
+
+
+\## Folder layout
+
+
+
+```
+
+src/     C++ source (Card, Shoe, Hand, Strategy, Player, HumanPlayer, BotPlayer, HighScores, Game, Input, main)
+
+tests/   scripted inputs (.in) and recorded transcripts (.out)
+
+docs/    report (PDF + Markdown) and images (screen captures, UML, flowcharts)
+
+```
+
