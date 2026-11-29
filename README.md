@@ -5,7 +5,7 @@ Between 1 and 4 human players can play against a dealer and there can be up to 4
 Cautious and Mimic).
 
 * Full report: [`docs/Project1_Report.pdf`](docs/Project1_Report.pdf) ([source](docs/Project1_Report.md))
-* 21 source files, 2117 lines of text (1637 lines of code), 11 classes and 11 STL container types.
+* 21 source files, 2123 lines of text (1643 lines of code), 11 classes plus 1 exception class, and 11 STL container types.
 
 ## Development environment
 
@@ -41,6 +41,7 @@ folder (the Makefile is used). In other IDEs, add all the src/ files to a new C+
 
 3:2 payout; dealer does not hit on 17 or above and does 'peek'; 2:1 insurance; doubling allowed on any 2 cards (also
 after splitting). Players can split into up to 4 hands (split Aces receive one card). Late player surrender is available.
+Chips are whole dollars, so half-dollars on odd bets are rounded down.
 When 75% of the 2 deck shoe has been dealt, it is re-shuffled. The ? command provides basic strategy and Hi-Lo counting
 information.
 
