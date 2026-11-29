@@ -2,12 +2,14 @@
  * File:   HighScores.h
  * Purpose: Persistent all-time leaderboard.
  *
- *   std::priority_queue<ScoreEntry> - the largest chip count is always on
- *   top; loading uses std::istream_iterator (an input iterator).
+ *   std::priority_queue<ScoreEntry, std::deque<ScoreEntry>> - the largest
+ *   chip count is always on top. A deque is set as the underlying container
+ *   because the default one is not allowed; loading uses istream_iterator.
  */
 #ifndef HIGHSCORES_H
 #define HIGHSCORES_H
 
+#include <deque>
 #include <iostream>
 #include <queue>
 #include <string>
@@ -32,7 +34,7 @@ public:
     std::size_t size() const;
 private:
     std::string file_;
-    std::priority_queue<ScoreEntry> heap_;
+    std::priority_queue<ScoreEntry, std::deque<ScoreEntry>> heap_;
 };
 
 #endif /* HIGHSCORES_H */

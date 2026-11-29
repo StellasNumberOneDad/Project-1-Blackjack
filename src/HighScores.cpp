@@ -44,7 +44,7 @@ void HighScores::save() const {
         cerr << "  (Could not write " << file_ << ")\n";
         return;
     }
-    priority_queue<ScoreEntry> copy(heap_);
+    priority_queue<ScoreEntry, deque<ScoreEntry>> copy(heap_);
     for (int i = 0; i < 10 && !copy.empty(); ++i) {
         out << copy.top() << '\n';
         copy.pop();
@@ -62,7 +62,7 @@ void HighScores::print(ostream& os, size_t top) const {
         return;
     }
     os << "  Rank  Name          Chips   Rounds\n";
-    priority_queue<ScoreEntry> copy(heap_);
+    priority_queue<ScoreEntry, deque<ScoreEntry>> copy(heap_);
     for (size_t rank = 1; rank <= top && !copy.empty(); ++rank) {
         const ScoreEntry& e = copy.top();
         os << "  " << setw(4) << rank << "  " << left << setw(12) << e.name << right
