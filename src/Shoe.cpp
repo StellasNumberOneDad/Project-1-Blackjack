@@ -70,7 +70,13 @@ Card Shoe::deal() {
         // Emergency: shoe ran dry mid-round. Recycle the discard tray only.
         if (discard_.empty()) throw runtime_error("Shoe is completely empty");
         cout << "  (Shoe empty - recycling the discard tray)\n";
-        while (!discard_.empty()) { cards_.push_back(discard_.top()); discard_.pop(); }
+        while (!discard_.empty()) {
+            Card back = discard_.top();
+            discard_.pop();
+            cards_.push_back(back);
+            ++remainingByRank_[static_cast<int>(back.rank())];   // unseen again
+            runCount_ -= back.hiLo();
+        }
         std::shuffle(cards_.begin(), cards_.end(), rng_);
     }
     Card c = cards_.front();
